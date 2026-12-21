@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useAuth } from "../../authContext";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/gemini-svg-2.svg";
-import "./auth.css";
+import "./Auth.css";
 
 const EyeIcon = ({ open }) => (
   <svg
