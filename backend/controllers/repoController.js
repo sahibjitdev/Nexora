@@ -75,16 +75,25 @@ async function fetchRepositoryByName(req, res) {
 }
 
 async function fetchRepositoryForCurrentUser(req, res) {
-  const userId = req.user;
+  const userId =
+    req.params.userID || req.params.userId || req.params.id || req.user;
+
+  if (!userId) {
+    return res.status(400).json({ error: "Missing user ID!" });
+  }
+
   try {
-    const repositories = await Repository.find({ owner: userId });
-    if (!repositories || repositories.length == 0) {
-      return res.status(404).json({ error: "user Repository not Found!" });
-    }
-    res.json({ message: "Repositoty found!", repositories });
+    const repositories = await Repository.find({ owner: userId })
+      .populate("owner")
+      .populate("issues");
+
+    return res.status(200).json({
+      message: "Repositories fetched!",
+      repositories,
+    });
   } catch (err) {
     console.error("Error during fetching user repository : ", err.message);
-    res.status(500).send("Server error");
+    return res.status(500).send("Server error");
   }
 }
 

@@ -1,0 +1,31 @@
+.nexora-navbar {
+  background-color: rgba(22, 27, 34, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #30363d;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.nexora-nav-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover .nexora-nav-logo {
+  transform: scale(1.06);
+}
+
+.nexora-create-btn {
+  background-color: #238636;
+  border-color: rgba(240, 246, 252, 0.12);
+  color: #ffffff;
+}
+
+.nexora-create-btn:hover,
+.nexora-create-btn:focus {
+  background-color: #2ea043;
+  border-color: rgba(240, 246, 252, 0.2);
+  color: #ffffff;
+}

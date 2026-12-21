@@ -48,7 +48,7 @@ async function signup(req, res) {
       process.env.JWT_SECRET_KEY,
       { expiresIn: "1h" },
     );
-    res.json(token);
+    res.status(201).json({ token, userId: result.insertedId });
   } catch (err) {
     console.error("Error during signup : ", err.message);
     res.status(500).send("Server error");
