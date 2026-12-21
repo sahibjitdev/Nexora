@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./dashboard.css";
 import Navbar from "../Navbar";
+import { API_BASE_URL } from "../../config/api";
 
 const Dashboard = () => {
   const [repositories, setRepositories] = useState([]);
@@ -22,7 +23,7 @@ const Dashboard = () => {
       try {
         setLoadingRepos(true);
         const response = await fetch(
-          `http://localhost:3000/repo/user/${userId}`,
+          `${API_BASE_URL}/repo/user/${userId}`,
         );
         if (!response.ok) {
           throw new Error(`Failed to load repositories (${response.status})`);
@@ -42,7 +43,7 @@ const Dashboard = () => {
     const fetchSuggestedRepositories = async () => {
       try {
         setLoadingSuggested(true);
-        const response = await fetch("http://localhost:3000/repo/all");
+        const response = await fetch(`${API_BASE_URL}/repo/all`);
         if (!response.ok) {
           throw new Error(
             `Failed to load suggested repos (${response.status})`,

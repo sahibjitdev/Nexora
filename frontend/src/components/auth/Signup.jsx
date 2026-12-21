@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useAuth } from "../../authContext";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/gemini-svg-2.svg";
+import { API_BASE_URL } from "../../config/api";
 import "./Auth.css";
 
 const EyeIcon = ({ open }) => (
@@ -57,7 +58,7 @@ const Signup = () => {
 
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:3000/signup", {
+      const res = await fetch(`${API_BASE_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

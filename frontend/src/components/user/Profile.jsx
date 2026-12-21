@@ -5,8 +5,7 @@ import "./profile.css";
 import Navbar from "../Navbar";
 import HeatMapProfile from "./Heatmap";
 import { useAuth } from "../../authContext";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:3000";
+import { API_BASE_URL } from "../../config/api";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -34,7 +33,9 @@ const Profile = () => {
 
       try {
         setLoading(true);
-        const response = await axios.get(`${API_BASE}/userProfile/${userId}`);
+        const response = await axios.get(
+          `${API_BASE_URL}/userProfile/${userId}`,
+        );
         setUserDetails((prev) => ({
           ...prev,
           ...response.data,
